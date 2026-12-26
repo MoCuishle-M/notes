@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 576" width="960" height="576" font-family="Segoe UI,Microsoft YaHei,sans-serif" text-anchor="middle">
+<title>两种输入，同样的 256 个 patch 和 64 个视觉位置</title>
+<rect width="960" height="576" rx="16" fill="#f5f8fc"/>
+<text x="32" y="41" text-anchor="start" font-weight="bold" font-size="23" fill="#19334d">两种输入，同样的 256 个 patch 和 64 个视觉位置</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#506581"/></marker></defs>
+<path d="M240 134V163" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M720 134V163" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M240 232V261" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M720 232V261" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M240 330V359" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M720 330V359" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M240 428V457" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M720 428V457" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<g transform="translate(240 66)"><rect x="-208" width="416" height="68" fill="white" stroke="#185592" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#185592">样例图片　128 × 128</text><text y="52" font-size="17" fill="#274159">读入 RGB，按图片处理器的面积下限放大</text></g>
+<g transform="translate(720 66)"><rect x="-208" width="416" height="68" fill="white" stroke="#00776c" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#00776c">示例视频　4 秒</text><text y="52" font-size="17" fill="#274159">按 2 fps 抽取 8 帧，逐帧调整到 128 × 128</text></g>
+<g transform="translate(240 164)"><rect x="-208" width="416" height="68" fill="white" stroke="#185592" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#185592">256 × 256　复制成两帧</text><text y="52" font-size="17" fill="#274159">一组时间片，横纵各 16 块</text></g>
+<g transform="translate(720 164)"><rect x="-208" width="416" height="68" fill="white" stroke="#00776c" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#00776c">8 帧　每两帧一组</text><text y="52" font-size="17" fill="#274159">四组时间片，横纵各 8 块</text></g>
+<g transform="translate(240 262)"><rect x="-208" width="416" height="68" fill="white" stroke="#185592" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#185592">image_grid_thw = [1, 16, 16]</text><text y="52" font-size="17" fill="#274159">pixel_values　[256, 1536]</text></g>
+<g transform="translate(720 262)"><rect x="-208" width="416" height="68" fill="white" stroke="#00776c" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#00776c">video_grid_thw = [4, 8, 8]</text><text y="52" font-size="17" fill="#274159">pixel_values_videos　[256, 1536]</text></g>
+<g transform="translate(240 360)"><rect x="-208" width="416" height="68" fill="white" stroke="#185592" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#185592">ViT 注意力分成 1 段</text><text y="52" font-size="17" fill="#274159">256 个 patch 在同一段内交互</text></g>
+<g transform="translate(720 360)"><rect x="-208" width="416" height="68" fill="white" stroke="#00776c" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#00776c">ViT 注意力分成 4 段</text><text y="52" font-size="17" fill="#274159">每段 64 个 patch，段内交互</text></g>
+<g transform="translate(240 458)"><rect x="-208" width="416" height="68" fill="white" stroke="#6544a5" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#6544a5">Merger　[64, 2048]</text><text y="52" font-size="17" fill="#274159">1 组 × 64 个 image_pad</text></g>
+<g transform="translate(720 458)"><rect x="-208" width="416" height="68" fill="white" stroke="#6544a5" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#6544a5">Merger　[64, 2048]</text><text y="52" font-size="17" fill="#274159">4 组 × 16 个 video_pad</text></g>
+</svg>

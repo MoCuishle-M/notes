@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 772" width="960" height="772" font-family="Segoe UI,Microsoft YaHei,sans-serif" text-anchor="middle">
+<title>Qwen4-35B-A3B　从像素到文本主干</title>
+<rect width="960" height="772" rx="16" fill="#f5f8fc"/>
+<text x="32" y="41" text-anchor="start" font-weight="bold" font-size="23" fill="#19334d">Qwen4-35B-A3B　从像素到文本主干</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#506581"/></marker></defs>
+<path d="M480 134V163" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M480 232V261" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M480 330V359" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M480 428V457" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M480 526V555" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M480 624V653" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M761 296H747" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M761 394H747" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<g transform="translate(480 66)"><rect x="-265" width="530" height="68" fill="white" stroke="#185592" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#185592">预处理结果　[N, 1536]</text><text y="52" font-size="17" fill="#274159">每行是一块 3 通道 × 2 帧 × 16 × 16 的像素</text></g>
+<g transform="translate(480 164)"><rect x="-265" width="530" height="68" fill="white" stroke="#185592" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#185592">PatchEmbed　Conv3d</text><text y="52" font-size="17" fill="#274159">[N, 3, 2, 16, 16] → [N, 1152, 1, 1, 1]</text></g>
+<g transform="translate(480 262)"><rect x="-265" width="530" height="68" fill="white" stroke="#185592" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#185592">展平，加入可学习的位置向量</text><text y="52" font-size="17" fill="#274159">[N, 1152] + [N, 1152]</text></g>
+<g transform="translate(838 262)"><rect x="-77" width="154" height="68" fill="white" stroke="#914410" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#914410">网格 THW</text><text y="52" font-size="17" fill="#274159">插值坐标</text></g>
+<g transform="translate(480 360)"><rect x="-265" width="530" height="68" fill="white" stroke="#00776c" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#00776c">VisionBlock × 27</text><text y="52" font-size="17" fill="#274159">每层 [N, 1152] → [N, 1152]</text></g>
+<g transform="translate(838 360)"><rect x="-77" width="154" height="68" fill="white" stroke="#914410" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#914410">网格 THW</text><text y="52" font-size="17" fill="#274159">RoPE 和分段</text></g>
+<g transform="translate(480 458)"><rect x="-265" width="530" height="68" fill="white" stroke="#6544a5" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#6544a5">Merger　先 LayerNorm，再拼接 2 × 2</text><text y="52" font-size="17" fill="#274159">[N, 1152] → [N / 4, 4608]</text></g>
+<g transform="translate(480 556)"><rect x="-265" width="530" height="68" fill="white" stroke="#6544a5" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#6544a5">Linear → GELU → Linear</text><text y="52" font-size="17" fill="#274159">4608 → 4608 → 2048</text></g>
+<g transform="translate(480 654)"><rect x="-265" width="530" height="68" fill="white" stroke="#6544a5" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#6544a5">按媒体拆分，填入对应占位符</text><text y="52" font-size="17" fill="#274159">[N / 4, 2048] → inputs_embeds [B, S, 2048]</text></g>
+</svg>

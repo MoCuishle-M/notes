@@ -48,7 +48,27 @@ flowchart TD
 | 读数据 | `vlm_dataset.py` → `get_vlm_dataset` | `align_dataset` 整理字段。由于 `preprocess_on_fly: true`，用 `set_transform` 在取样时编码。 |
 | 展开视觉位置 | `registery/templates.py` → `qwen4_vl_nothink` | 模板选用 `qwen3_vl` 插件，实际执行 `registery/plugins.py` 的 `Qwen3VLPlugin.process_messages`。 |
 | 编码问答 | `func_utils/convert.py` → `SupervisedDatasetProcessor._encode_data_example` | 按模板编码，长度上限 4096。由于 `train_on_prompt: false`，问题和其中的视觉位置在 `labels` 中标为 `-100`，答案参与损失计算。 |
-| 组批 | `registery/collators.py` → `DataCollatorForQwen3vl` | 调用 `func_utils/collator.py` 的 `MultiModalDataCollatorForSeq2Seq`。文本默认补齐到 8 的倍数，媒体按批收集。 |
+| 组批 | `registery/collators.py` → `DataCollatorForQwen3vl` | 调用 `func_utils/collator.py` 的 `MultiModalDataCollatorForSeq2Seq`，把样本整理成模型需要的批次张量。 |
+
+### 组批时，哪些维度要补齐
+
+**对话序列按长度补齐。** 先数每条样本的 `input_ids`，包括文字、对话标记和已经展开的视觉占位符。取本批最长的长度，向上取整到 8 的倍数。当前配置 `micro_batch_size=1`，假设一条样本有 301 个位置，右侧补 3 个位置，得到 `[1,304]`。如果一批有两条，长度分别为 301 和 310，就都补到 312。
+
+| 两条样本的例子 | 原长度 | 右侧补齐 | 补齐后 |
+|---|---:|---:|---:|
+| 样本 A | 301 | 11 | 312 |
+| 样本 B | 310 | 2 | 312 |
+
+补齐位置的 `input_ids` 填 tokenizer 的 padding ID，`attention_mask` 填 0，`labels` 填 `-100`。三个张量均为 `[2,312]`。这里的 8 约束序列长度，`cutoff_len=4096` 控制编码时的长度上限。
+
+**图片按 patch 行拼接。** 假设 A、B 各带一张图片，处理后的尺寸分别为 256×256、256×512。两张图可以保留各自的尺寸，处理器按顺序拼接像素块，用网格记录每张图占多少行。
+
+| 图片 | `image_grid_thw` 的一行 | 像素块 | 对话中的 `image_pad` 数量 |
+|---|---|---|---:|
+| A | `[1,16,16]` | `[256,1536]` | 64 |
+| B | `[1,16,32]` | `[512,1536]` | 128 |
+
+这批数据的 `pixel_values` 为 `[768,1536]`，`image_grid_thw` 为 `[2,3]`。ViT 按网格把 768 行分为两段。视频另用 `pixel_values_videos` 和 `video_grid_thw`，按同样的方式收集。
 
 **为什么调试时会看到两次图片处理？** 第一次 `process_messages` 调用 `_get_mm_inputs`，用网格算出要插入多少个占位符。样本保留媒体路径，组批时 `get_mm_inputs` 再调用同一套预处理，生成送给模型的像素张量。两次都发生在模型前向之前。
 
@@ -64,7 +84,20 @@ flowchart TD
 | `Qwen3VLPlugin._get_mm_inputs` → `_regularize_images` | YAML 的 `image_min_pixels=1024`、`image_max_pixels=262144`，转为 RGB | 128×128 共 16384 像素，保留原尺寸 |
 | `Qwen2VLImageProcessor.resize` | 权重目录 `preprocessor_config.json` 中 `size.shortest_edge=65536`、`size.longest_edge=16777216` | 面积下限为 65536，放大到 256×256，边长对齐到 32 的倍数 |
 
-这两个 `edge` 字段在这里传给 `smart_resize` 作为**面积**阈值。排查视觉位置数量时，直接看 `image_grid_thw` 最可靠。图像处理器源码见 [Qwen2VLImageProcessor](https://github.com/huggingface/transformers/blob/v5.26.0/src/transformers/models/qwen2_vl/image_processing_qwen2_vl.py#L93)。
+**第一步控制训练数据的像素量。** 插件用原图的宽乘高判断是否超出 YAML 的范围，超出时按比例缩放。面积合规时跳过这一步缩放，仍会检查 RGB、极短边和极端宽高比。
+
+**第二步确定 ViT 实际使用的网格。** 处理器把两个 `edge` 字段传给 `smart_resize` 作为面积下限和上限。它先把宽、高分别取整到最接近的 32 的倍数，再检查取整后的面积。面积太小就按比例放大并向上对齐，太大就按比例缩小并向下对齐。已经满足两项条件的图片保持原尺寸。[smart_resize 源码](https://github.com/huggingface/transformers/blob/v5.26.0/src/transformers/models/qwen2_vl/image_processing_qwen2_vl.py#L63)
+
+为什么对齐到 32？一个 patch 的边长是 16 像素，Merger 每次合并相邻的 2×2 块。宽、高都能被 32 整除，切出来的 patch 行数和列数就都是偶数，每一块都能参与合并。面积下限是这套处理器的配置，决定小图至少保留多少个视觉位置。放大可以增加位置数，原图的细节仍由原始像素决定。
+
+| 原图（高×宽） | 插件处理后 | 处理器输出 | 视觉位置数 |
+|---|---|---|---:|
+| 128×128 | 128×128 | 256×256，满足面积下限 | 64 |
+| 300×500 | 300×500 | 288×512，宽高分别对齐 | 144 |
+| 512×512 | 512×512 | 512×512 | 256 |
+| 1024×1024 | 512×512，满足 YAML 上限 | 512×512 | 256 |
+
+这份配置下，最终尺寸要看第二步的结果。对于图片，视觉位置数等于处理后的高除以 32，再乘以宽除以 32。
 
 ### 再看像素怎么排成行
 

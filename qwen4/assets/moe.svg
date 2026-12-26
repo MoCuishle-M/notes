@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 478" width="960" height="478" font-family="Segoe UI,Microsoft YaHei,sans-serif" text-anchor="middle">
+<title>04   /   一个 token 经过 MoE　以 35B 为例</title>
+<rect width="960" height="478" rx="16" fill="#f5f8fc"/>
+<text x="32" y="41" text-anchor="start" font-weight="bold" font-size="23" fill="#19334d">04   /   一个 token 经过 MoE　以 35B 为例</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#506581"/></marker></defs>
+<path d="M375 134V148H248V163" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M585 134V148H712V163" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M248 232V261" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M712 232V261" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M248 330V344H375V359" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M712 330V344H585V359" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<g transform="translate(480 66)"><rect x="-220" width="440" height="68" fill="white" stroke="#6544a5" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#6544a5">从四路残差读出一份输入</text><text y="52" font-size="17" fill="#274159">2048 维</text></g>
+<g transform="translate(248 164)"><rect x="-209" width="418" height="68" fill="white" stroke="#185592" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#185592">路由器 gate</text><text y="52" font-size="17" fill="#274159">256 个分数 → 8 个专家编号及权重</text></g>
+<g transform="translate(712 164)"><rect x="-209" width="418" height="68" fill="white" stroke="#00776c" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#00776c">共享专家 shared_expert</text><text y="52" font-size="17" fill="#274159">所有 token 都经过这个专家</text></g>
+<g transform="translate(248 262)"><rect x="-209" width="418" height="68" fill="white" stroke="#185592" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#185592">8 个路由专家处理同一份输入</text><text y="52" font-size="17" fill="#274159">按路由权重加起来 → 2048 维</text></g>
+<g transform="translate(712 262)"><rect x="-209" width="418" height="68" fill="white" stroke="#00776c" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#00776c">共享分支的门控</text><text y="52" font-size="17" fill="#274159">按当前 token 调整输出 → 2048 维</text></g>
+<g transform="translate(480 360)"><rect x="-220" width="440" height="68" fill="white" stroke="#6544a5" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#6544a5">两路相加，再写回四路残差</text><text y="52" font-size="17" fill="#274159">MoE 输出宽度仍为 2048</text></g>
+</svg>

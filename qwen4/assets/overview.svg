@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 576" width="960" height="576" font-family="Segoe UI,Microsoft YaHei,sans-serif" text-anchor="middle">
+<title>01   /   Qwen4-35B-A3B　一次图文前向</title>
+<rect width="960" height="576" rx="16" fill="#f5f8fc"/>
+<text x="32" y="41" text-anchor="start" font-weight="bold" font-size="23" fill="#19334d">01   /   Qwen4-35B-A3B　一次图文前向</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#506581"/></marker></defs>
+<path d="M245 134V148H355V163" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M715 134V148H605V163" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M480 232V261" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M480 330V359" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M480 428V457" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<g transform="translate(245 66)"><rect x="-206" width="412" height="68" fill="white" stroke="#185592" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#185592">文本和视觉占位符</text><text y="52" font-size="17" fill="#274159">input_ids → embed_tokens</text></g>
+<g transform="translate(715 66)"><rect x="-206" width="412" height="68" fill="white" stroke="#00776c" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#00776c">图片或视频</text><text y="52" font-size="17" fill="#274159">PatchEmbed → 27 个视觉块 → Merger</text></g>
+<g transform="translate(480 164)"><rect x="-260" width="520" height="68" fill="white" stroke="#185592" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#185592">把视觉向量填回占位符</text><text y="52" font-size="17" fill="#274159">inputs_embeds   [B, S, 2048]</text></g>
+<g transform="translate(480 262)"><rect x="-260" width="520" height="68" fill="white" stroke="#6544a5" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#6544a5">复制为四路，进入 40 层解码器</text><text y="52" font-size="17" fill="#274159">层间传递   [B, S, 8192]</text></g>
+<g transform="translate(480 360)"><rect x="-260" width="520" height="68" fill="white" stroke="#6544a5" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#6544a5">最后一次读取四路残差</text><text y="52" font-size="17" fill="#274159">hyper_connection_mixer   →   [B, S, 2048]</text></g>
+<g transform="translate(480 458)"><rect x="-260" width="520" height="68" fill="white" stroke="#914410" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#914410">lm_head 预测下一个 token</text><text y="52" font-size="17" fill="#274159">每个被选中的位置输出 248320 个分数</text></g>
+</svg>

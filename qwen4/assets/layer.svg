@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 478" width="960" height="478" font-family="Segoe UI,Microsoft YaHei,sans-serif" text-anchor="middle">
+<title>02   /   解码器内部　沿左侧读状态，沿右侧看计算</title>
+<rect width="960" height="478" rx="16" fill="#f5f8fc"/>
+<text x="32" y="41" text-anchor="start" font-weight="bold" font-size="23" fill="#19334d">02   /   解码器内部　沿左侧读状态，沿右侧看计算</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#506581"/></marker></defs>
+<path d="M430 100H508" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M235 134V163" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M714 134V163" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M509 198H431" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M235 232V261" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M430 296H508" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M714 330V359" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M235 330V359" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M509 394H431" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<g transform="translate(235 66)"><rect x="-195" width="390" height="68" fill="white" stroke="#6544a5" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#6544a5">四路残差 R</text><text y="52" font-size="17" fill="#274159">第 2 层先加上 PLE 增量</text></g>
+<g transform="translate(714 66)"><rect x="-205" width="410" height="68" fill="white" stroke="#185592" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#185592">注意力的 GR 读取</text><text y="52" font-size="17" fill="#274159">合成一份 H 维输入，记下 4 个写入权重</text></g>
+<g transform="translate(235 164)"><rect x="-195" width="390" height="68" fill="white" stroke="#6544a5" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#6544a5">第一次写回</text><text y="52" font-size="17" fill="#274159">R 加上分配给各路的注意力输出</text></g>
+<g transform="translate(714 164)"><rect x="-205" width="410" height="68" fill="white" stroke="#185592" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#185592">GDN 或 QSA</text><text y="52" font-size="17" fill="#274159">按层号选一个，输出宽度 H</text></g>
+<g transform="translate(235 262)"><rect x="-195" width="390" height="68" fill="white" stroke="#6544a5" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#6544a5">更新后的四路残差 R′</text><text y="52" font-size="17" fill="#274159">保留到第二次写回</text></g>
+<g transform="translate(714 262)"><rect x="-205" width="410" height="68" fill="white" stroke="#00776c" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#00776c">MoE 的 GR 读取</text><text y="52" font-size="17" fill="#274159">重新生成输入和 4 个写入权重</text></g>
+<g transform="translate(235 360)"><rect x="-195" width="390" height="68" fill="white" stroke="#6544a5" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#6544a5">第二次写回 → 下一层</text><text y="52" font-size="17" fill="#274159">R′ 加上分配给各路的 MoE 输出</text></g>
+<g transform="translate(714 360)"><rect x="-205" width="410" height="68" fill="white" stroke="#00776c" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#00776c">MoE</text><text y="52" font-size="17" fill="#274159">路由专家与共享专家合成 H 维输出</text></g>
+</svg>

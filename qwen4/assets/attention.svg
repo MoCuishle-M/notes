@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 478" width="960" height="478" font-family="Segoe UI,Microsoft YaHei,sans-serif" text-anchor="middle">
+<title>03   /   同一组的四层　每层在注意力之后都接 MoE</title>
+<rect width="960" height="478" rx="16" fill="#f5f8fc"/>
+<text x="32" y="41" text-anchor="start" font-weight="bold" font-size="23" fill="#19334d">03   /   同一组的四层　每层在注意力之后都接 MoE</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#506581"/></marker></defs>
+<path d="M232 100H263" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M464 100H495" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M696 100H727" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M364 134V163" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M364 232V261" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M828 134V163" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M828 232V261" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M828 330V359" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M728 394H655" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<path d="M728 198H690V346H540V359" fill="none" stroke="#506581" stroke-width="2" marker-end="url(#a)"/>
+<g transform="translate(132 66)"><rect x="-100" width="200" height="68" fill="white" stroke="#00776c" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#00776c">第 1 层 · GDN</text><text y="52" font-size="17" fill="#274159">linear_attn</text></g>
+<g transform="translate(364 66)"><rect x="-100" width="200" height="68" fill="white" stroke="#00776c" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#00776c">第 2 层 · GDN</text><text y="52" font-size="17" fill="#274159">linear_attn</text></g>
+<g transform="translate(596 66)"><rect x="-100" width="200" height="68" fill="white" stroke="#00776c" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#00776c">第 3 层 · GDN</text><text y="52" font-size="17" fill="#274159">linear_attn</text></g>
+<g transform="translate(828 66)"><rect x="-100" width="200" height="68" fill="white" stroke="#185592" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#185592">第 4 层 · QSA</text><text y="52" font-size="17" fill="#274159">self_attn</text></g>
+<g transform="translate(364 164)"><rect x="-290" width="580" height="68" fill="white" stroke="#00776c" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#00776c">GDN 读取当前输入和上一步状态</text><text y="52" font-size="17" fill="#274159">投影 → 短卷积 → 更新递归状态 → 门控和输出投影</text></g>
+<g transform="translate(828 164)"><rect x="-100" width="200" height="68" fill="white" stroke="#185592" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#185592">QSA 分两路</text><text y="52" font-size="17" fill="#274159">同一份层输入</text></g>
+<g transform="translate(364 262)"><rect x="-290" width="580" height="68" fill="white" stroke="#00776c" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#00776c">解码时每层保留自己的状态</text><text y="52" font-size="17" fill="#274159">卷积窗口 + 固定大小的状态矩阵</text></g>
+<g transform="translate(828 262)"><rect x="-100" width="200" height="68" fill="white" stroke="#185592" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#185592">索引分支</text><text y="52" font-size="17" fill="#274159">每 4 个位置一组</text></g>
+<g transform="translate(364 360)"><rect x="-290" width="580" height="68" fill="white" stroke="#185592" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#185592">核心分支保留历史 K/V</text><text y="52" font-size="17" fill="#274159">按索引限定可见位置 → 注意力 → 门控和输出投影</text></g>
+<g transform="translate(828 360)"><rect x="-100" width="200" height="68" fill="white" stroke="#185592" stroke-width="1.6" rx="10"/><text y="27" font-size="20" font-weight="bold" fill="#185592">选出候选位置</text><text y="52" font-size="17" fill="#274159">完整组 + 可见尾部</text></g>
+</svg>
